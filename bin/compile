@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# bin/compile <build-dir> <cache-dir>
+set -euo pipefail
+BUILD_DIR="$(cd "$1" && pwd)"
+DEST_DIR="$BUILD_DIR/vendor/gs/bin"
+DEST="$DEST_DIR/gs"
+mkdir -p "$DEST_DIR"
+cat >"$DEST" <<'EOF'
+#!/usr/bin/env bash
+exec /app/.apt/usr/bin/gs "$@"
+EOF
+chmod +x "$DEST"
+mkdir -p "$BUILD_DIR/.profile.d"
+echo 'export PATH="$HOME/vendor/gs/bin:$PATH"' > "$BUILD_DIR/.profile.d/gs_path.sh"
